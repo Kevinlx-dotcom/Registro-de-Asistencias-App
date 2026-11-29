@@ -1,5 +1,7 @@
 package com.example.appAsistencias.network
 
+import com.example.appAsistencias.Datos.AgendarCitaRequest
+import com.example.appAsistencias.Datos.AgendarCitaResponse
 import com.example.appAsistencias.Datos.CambiarClaveRequest
 import com.example.appAsistencias.Datos.dataDescuentos
 import com.example.appAsistencias.Datos.dataDocumentosRespuesta
@@ -65,6 +67,9 @@ interface ApiService {
     suspend fun obtenerDocumentosJustificar(
         @Query("tipoIncidencia") tipoIncidencia: String
     ): dataDocumentosRespuesta
+
+    @POST("agendar_cita.php")
+    suspend fun agendarCita(@Body request: AgendarCitaRequest): AgendarCitaResponse
 
     // login
     @POST("login.php")

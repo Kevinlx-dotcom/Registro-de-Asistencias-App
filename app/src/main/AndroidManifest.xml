@@ -56,6 +56,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".Vista.CitaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".Vista.DetalleReporteActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
