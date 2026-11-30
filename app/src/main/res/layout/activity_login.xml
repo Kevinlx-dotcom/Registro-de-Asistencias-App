@@ -92,13 +92,25 @@
         android:background="@drawable/bg_campo"
         android:hint="Tu contraseña"
         android:inputType="textPassword"
-        android:paddingHorizontal="16dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="52dp"
         android:textColor="@color/text_primary"
         android:textColorHint="@color/text_muted"
         android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/txtClaveEtiqueta" />
+
+    <ImageView
+        android:id="@+id/imgVerClave"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Mostrar u ocultar contraseña"
+        android:padding="12dp"
+        android:src="@drawable/ic_ojo"
+        app:layout_constraintBottom_toBottomOf="@id/txtClave"
+        app:layout_constraintEnd_toEndOf="@id/txtClave"
+        app:layout_constraintTop_toTopOf="@id/txtClave" />
 
     <TextView
         android:id="@+id/txtOlvideClave"
