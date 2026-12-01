@@ -19,6 +19,8 @@ import com.example.appAsistencias.Datos.dataContacto
 import com.example.appAsistencias.Datos.ContactosResponse
 import com.example.appAsistencias.Presentador.clsContactosPresentador
 
+import com.example.appAsistencias.R
+
 class ContactosActivity : AppCompatActivity() {
 
     private val verde = Color.rgb(20, 118, 62)
@@ -31,6 +33,7 @@ class ContactosActivity : AppCompatActivity() {
 
     private val cabeceras = mutableMapOf<String, View>()
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -38,93 +41,26 @@ class ContactosActivity : AppCompatActivity() {
         window.decorView.systemUiVisibility =
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
 
-        val raiz = ConstraintLayout(this).apply {
-            setBackgroundColor(Color.WHITE)
-        }
+        // Cargar el diseño desde XML
+        setContentView(R.layout.activity_contactos)
 
-        val barra = LinearLayout(this).apply {
-            id = View.generateViewId()
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(12), 0, dp(20), 0)
-            setBackgroundColor(Color.WHITE)
-        }
+        // Conectar los elementos del XML
+        scroll = findViewById(R.id.scrollContactos)
+        lista = findViewById(R.id.listaContactos)
 
-        val regresar = TextView(this).apply {
-            text = "‹"
-            textSize = 36f
-            setTextColor(oscuro)
-            gravity = Gravity.CENTER
-            contentDescription = "Regresar"
-            setOnClickListener { finish() }
-        }
-
-        barra.addView(
-            regresar,
-            LinearLayout.LayoutParams(dp(45), dp(55))
-        )
-
-        barra.addView(TextView(this).apply {
-            text = "Contactos"
-            textSize = 21f
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(oscuro)
-        })
-
-        raiz.addView(
-            barra,
-            ConstraintLayout.LayoutParams(
-                ConstraintLayout.LayoutParams.MATCH_PARENT,
-                dp(57)
-            ).apply {
-                topToTop = ConstraintLayout.LayoutParams.PARENT_ID
+        // Botón para regresar
+        findViewById<TextView>(R.id.btnRegresarContactos)
+            .setOnClickListener {
+                finish()
             }
-        )
 
-        val divisor = View(this).apply {
-            id = View.generateViewId()
-            setBackgroundColor(Color.rgb(235, 237, 239))
-        }
-
-        raiz.addView(
-            divisor,
-            ConstraintLayout.LayoutParams(
-                ConstraintLayout.LayoutParams.MATCH_PARENT,
-                dp(1)
-            ).apply {
-                topToBottom = barra.id
-            }
-        )
-
-        lista = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(24), dp(10), dp(24), dp(30))
-        }
-
-        scroll = ScrollView(this).apply {
-            isFillViewport = true
-            addView(lista)
-        }
-
-        raiz.addView(
-            scroll,
-            ConstraintLayout.LayoutParams(
-                ConstraintLayout.LayoutParams.MATCH_PARENT,
-                0
-            ).apply {
-                topToBottom = divisor.id
-                bottomToBottom =
-                    ConstraintLayout.LayoutParams.PARENT_ID
-            }
-        )
-
-        setContentView(raiz)
-
+        // Cargar los contactos desde el presentador
         mensaje("Cargando contactos...")
 
         presentador = clsContactosPresentador(this)
         presentador.cargarContactos()
     }
+
 
     fun mostrarContactos(datos: ContactosResponse) {
         if (isFinishing || isDestroyed) return
