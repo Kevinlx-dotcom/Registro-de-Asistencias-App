@@ -239,90 +239,42 @@
                     android:textColor="#795548" />
             </LinearLayout>
 
+            <Button
+                android:id="@+id/btnAgendarCita"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/green_primary"
+                android:text="Agendar cita" />
+
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Documentos Requeridos -->
-    <LinearLayout
-        android:id="@+id/layoutDocumentos"
+    <!-- Lista de todas las incidencias -->
+    <TextView
+        android:id="@+id/txtTituloIncidencias"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
-        android:orientation="vertical"
+        android:text="INCIDENCIAS"
+        android:textColor="#555555"
+        android:textSize="11sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardPendiente">
+        app:layout_constraintTop_toBottomOf="@id/cardPendiente" />
 
-        <TextView
-            android:id="@+id/txtTituloDocumentos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="DOCUMENTOS PARA JUSTIFICAR UN RETARDO"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:textColor="#555555" />
-
-        <TextView
-            android:id="@+id/txtDoc1"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:drawableStart="@drawable/ic_check"
-            android:drawablePadding="8dp"
-            android:gravity="center_vertical"
-            android:text=""
-            tools:text="Documento requerido 1\nEjemplo: comprobante del motivo del retardo"
-            android:textSize="12sp"
-            android:textColor="#333333" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="8dp"
-            android:background="#E0E0E0" />
-
-        <TextView
-            android:id="@+id/txtDoc2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:drawableStart="@drawable/ic_check"
-            android:drawablePadding="8dp"
-            android:gravity="center_vertical"
-            android:text=""
-            tools:text="Documento requerido 2\nEjemplo: oficio de justificación firmado"
-            android:textSize="12sp"
-            android:textColor="#333333" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="8dp"
-            android:background="#E0E0E0" />
-
-        <TextView
-            android:id="@+id/txtDoc3"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:drawableStart="@drawable/ic_check"
-            android:drawablePadding="8dp"
-            android:gravity="center_vertical"
-            android:text=""
-            tools:text="Documento requerido 3\nEjemplo: copia de identificación oficial"
-            android:textSize="12sp"
-            android:textColor="#333333" />
-
-        <TextView
-            android:id="@+id/txtNotaDocumentos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Entrega estos documentos en Administración dentro del plazo."
-            android:textSize="11sp"
-            android:textColor="#777777" />
-    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvIncidencias"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="8dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTituloIncidencias" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

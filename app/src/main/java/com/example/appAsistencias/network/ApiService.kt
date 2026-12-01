@@ -1,5 +1,7 @@
 package com.example.appAsistencias.network
 
+import com.example.appAsistencias.Datos.AgendarCitaRequest
+import com.example.appAsistencias.Datos.AgendarCitaResponse
 import com.example.appAsistencias.Datos.CambiarClaveRequest
 import com.example.appAsistencias.Datos.dataDescuentos
 import com.example.appAsistencias.Datos.dataDocumentosRespuesta
@@ -13,15 +15,12 @@ import com.example.appAsistencias.Datos.dataPendienteRespuesta
 import com.example.appAsistencias.Datos.dataPermisos
 import com.example.appAsistencias.Datos.RecuperarRequest
 import com.example.appAsistencias.Datos.RecuperarResponse
-import com.example.appAsistencias.Datos.DataContactosRespuesta
-import com.example.appAsistencias.Datos.DataReportesRespuesta
-import okhttp3.ResponseBody
-import retrofit2.Call
+import com.example.appAsistencias.Datos.ContactosResponse
+import com.example.appAsistencias.Datos.ReportesResponse
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Query
-import retrofit2.http.Streaming
 
 interface ApiService {
 
@@ -69,6 +68,9 @@ interface ApiService {
         @Query("tipoIncidencia") tipoIncidencia: String
     ): dataDocumentosRespuesta
 
+    @POST("agendar_cita.php")
+    suspend fun agendarCita(@Body request: AgendarCitaRequest): AgendarCitaResponse
+
     // login
     @POST("login.php")
     suspend fun iniciarSesion(@Body request: LoginRequest): LoginResponse
@@ -88,20 +90,11 @@ interface ApiService {
 
     // contactos
     @GET("obtener_contactos.php")
-    fun obtenerContactos(): Call<DataContactosRespuesta>
+    suspend fun obtenerContactos(): ContactosResponse
 
     // reportes
     @GET("obtener_reportes.php")
-    fun obtenerReportes(
+    suspend fun obtenerReportes(
         @Query("idTrabajador") idTrabajador: Int
-    ): Call<DataReportesRespuesta>
-
-    @Streaming
-    @GET("descargar_reporte.php")
-    fun solicitarDescargaReporte(
-        @Query("idTrabajador") idTrabajador: Int,
-        @Query("anio") anio: Int,
-        @Query("mes") mes: Int,
-        @Query("formato") formato: String
-    ): Call<ResponseBody>
+    ): ReportesResponse
 }

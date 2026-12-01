@@ -36,7 +36,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Activities de desarrollo -->
         <activity
             android:name=".Vista.InicioActivity"
             android:exported="false" />
@@ -52,12 +51,12 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".Vista.MainActivity"
+            android:name=".Vista.JustificarActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".Vista.JustificarActivity"
+            android:name=".Vista.CitaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 

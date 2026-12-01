@@ -1,9 +1,12 @@
 package com.example.appAsistencias.Presentador
 
+import com.example.appAsistencias.Datos.dataFilaAsistencia
+import com.example.appAsistencias.Datos.dataPendiente
 import com.example.appAsistencias.Modelo.clsJustificarModelo
 import com.example.appAsistencias.Vista.JustificarActivity
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,12 +35,12 @@ class clsJustificarPresentador(private val vista: JustificarActivity) {
                             vista.mostrarPendiente(
                                 total,
                                 "$tipoFormateado · $fechaFormateada",
-                                horaFormateada,
-                                primero.tipo
+                                horaFormateada
                             )
-                            obtenerDocumentosJustificar(primero.tipo)
+                            vista.mostrarIncidencias(armarFilas(respuesta.pendientes))
                         } else {
                             vista.mostrarPendienteVacio(total)
+                            vista.mostrarIncidencias(emptyList())
                         }
                     } else {
                         vista.mostrarError(respuesta.mensaje)
@@ -52,28 +55,25 @@ class clsJustificarPresentador(private val vista: JustificarActivity) {
         }
     }
 
-    private fun obtenerDocumentosJustificar(tipoIncidencia: String) {
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val respuesta = justificarModelo.obtenerDocumentosJustificar(tipoIncidencia)
-                withContext(Dispatchers.Main) {
-                    if (respuesta.exito) {
-                        val lista = respuesta.documentos
-                        val doc1 = lista.getOrNull(0)?.let { "${it.nombre}\n${it.descripcion ?: ""}" } ?: ""
-                        val doc2 = lista.getOrNull(1)?.let { "${it.nombre}\n${it.descripcion ?: ""}" } ?: ""
-                        val doc3 = lista.getOrNull(2)?.let { "${it.nombre}\n${it.descripcion ?: ""}" } ?: ""
-                        vista.mostrarDocumentos(doc1, doc2, doc3)
-                    } else {
-                        vista.mostrarError(respuesta.mensaje)
-                    }
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-                withContext(Dispatchers.Main) {
-                    vista.mostrarError("No se pudieron cargar los documentos")
-                }
-            }
+    private fun armarFilas(pendientes: List<dataPendiente>): List<dataFilaAsistencia> {
+        val filas = ArrayList<dataFilaAsistencia>()
+        for (pendiente in pendientes) {
+            val dia = LocalDate.parse(pendiente.fecha.take(10))
+            val nombreDia = dia.dayOfWeek.getDisplayName(TextStyle.SHORT, espanol)
+                .removeSuffix(".").replaceFirstChar { it.uppercase() }
+            val mes = dia.month.getDisplayName(TextStyle.SHORT, espanol).removeSuffix(".")
+            val entrada = if (pendiente.entrada == null) "Sin registro de entrada"
+            else "Entrada " + pendiente.entrada.take(5) + " h"
+
+            filas.add(
+                dataFilaAsistencia(
+                    nombreDia + " " + dia.dayOfMonth, mes,
+                    entrada, "Sin justificar",
+                    pendiente.tipo, false, false
+                )
+            )
         }
+        return filas
     }
 
     private fun formatearFecha(fechaStr: String): String {
