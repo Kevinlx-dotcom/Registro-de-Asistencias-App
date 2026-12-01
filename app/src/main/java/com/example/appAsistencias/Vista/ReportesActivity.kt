@@ -21,6 +21,8 @@ import com.example.appAsistencias.Datos.dataReporte
 import com.example.appAsistencias.Datos.ReportesResponse
 import com.example.appAsistencias.Presentador.clsReportesPresentador
 
+import com.example.appAsistencias.R
+
 class ReportesActivity : AppCompatActivity() {
 
     private val verde = Color.rgb(20, 118, 62)
@@ -32,6 +34,7 @@ class ReportesActivity : AppCompatActivity() {
 
     private var idTrabajador = 0
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -39,93 +42,27 @@ class ReportesActivity : AppCompatActivity() {
         window.decorView.systemUiVisibility =
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
 
+        // Obtener el ID del trabajador
         idTrabajador = intent.getIntExtra("ID_TRABAJADOR", 0)
 
-        val raiz = ConstraintLayout(this).apply {
-            setBackgroundColor(Color.WHITE)
-        }
+        // Cargar el diseño XML
+        setContentView(R.layout.activity_reportes)
 
-        val barra = LinearLayout(this).apply {
-            id = View.generateViewId()
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(12), 0, dp(16), 0)
-        }
+        // Conectar los elementos del XML
+        contenido = findViewById(R.id.contenidoReportes)
 
-        val regresar = TextView(this).apply {
-            text = "‹"
-            textSize = 36f
-            setTextColor(oscuro)
-            gravity = Gravity.CENTER
-            contentDescription = "Regresar"
-            setOnClickListener { finish() }
-        }
-
-        barra.addView(
-            regresar,
-            LinearLayout.LayoutParams(dp(45), dp(55))
-        )
-
-        barra.addView(TextView(this).apply {
-            text = "Reportes de asistencia"
-            textSize = 20f
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(oscuro)
-        })
-
-        raiz.addView(
-            barra,
-            ConstraintLayout.LayoutParams(
-                ConstraintLayout.LayoutParams.MATCH_PARENT,
-                dp(58)
-            ).apply {
-                topToTop = ConstraintLayout.LayoutParams.PARENT_ID
+        // Botón para regresar
+        findViewById<TextView>(R.id.btnRegresarReportes)
+            .setOnClickListener {
+                finish()
             }
-        )
 
-        val divisorSuperior = View(this).apply {
-            id = View.generateViewId()
-            setBackgroundColor(Color.rgb(235, 237, 239))
-        }
-
-        raiz.addView(
-            divisorSuperior,
-            ConstraintLayout.LayoutParams(
-                ConstraintLayout.LayoutParams.MATCH_PARENT,
-                dp(1)
-            ).apply {
-                topToBottom = barra.id
-            }
-        )
-
-        contenido = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(24), dp(18), dp(24), dp(30))
-        }
-
-        val scroll = ScrollView(this).apply {
-            isFillViewport = true
-            addView(contenido)
-        }
-
-        raiz.addView(
-            scroll,
-            ConstraintLayout.LayoutParams(
-                ConstraintLayout.LayoutParams.MATCH_PARENT,
-                0
-            ).apply {
-                topToBottom = divisorSuperior.id
-                bottomToBottom =
-                    ConstraintLayout.LayoutParams.PARENT_ID
-            }
-        )
-
-        setContentView(raiz)
-
+        // Inicializar el presentador
         presentador = clsReportesPresentador(this)
 
         mostrarIntroduccion()
 
+        // Cargar los reportes del trabajador
         if (idTrabajador > 0) {
             mensaje("Cargando reportes...")
             presentador.cargarReportes(idTrabajador)
@@ -136,6 +73,7 @@ class ReportesActivity : AppCompatActivity() {
             )
         }
     }
+
 
     fun mostrarReportes(datos: ReportesResponse) {
         if (isFinishing || isDestroyed) return
