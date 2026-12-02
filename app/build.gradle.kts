@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
-    kotlin("plugin.serialization")version "1.9.24"
+    kotlin("plugin.serialization") version "2.2.10"
 }
 
 android {
@@ -32,7 +32,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
-
 
 dependencies {
     implementation(libs.androidx.activity.ktx)
