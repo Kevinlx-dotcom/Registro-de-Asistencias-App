@@ -4,7 +4,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -28,6 +31,8 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var btnLogin: Button
     private lateinit var btnHuella: Button
     private lateinit var txtOlvideClave: TextView
+    private lateinit var imgVerClave: ImageView
+    private var claveVisible = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +50,7 @@ class LoginActivity : AppCompatActivity() {
         btnLogin = findViewById(R.id.btnLogin)
         btnHuella = findViewById(R.id.btnHuella)
         txtOlvideClave = findViewById(R.id.txtOlvideClave)
+        imgVerClave = findViewById(R.id.imgVerClave)
 
         //2. inicializar presentadores
         presenter = clsLoginPresentador(this)
@@ -54,6 +60,7 @@ class LoginActivity : AppCompatActivity() {
         btnLogin.setOnClickListener(this::ejecutarInicioSesion)
         btnHuella.setOnClickListener(this::ejecutarHuella)
         txtOlvideClave.setOnClickListener(this::abrirRecuperar)
+        imgVerClave.setOnClickListener(this::alternarClave)
 
         //4. si ya hay sesión guardada, entra directo a Inicio
         presenter.revisarSesion()
@@ -65,6 +72,19 @@ class LoginActivity : AppCompatActivity() {
 
     fun ejecutarHuella(v: View) {
         huellaPresenter.entrarConHuella()
+    }
+
+    // El ojo muestra u oculta la contraseña que se está escribiendo
+    fun alternarClave(v: View) {
+        claveVisible = !claveVisible
+        if (claveVisible) {
+            txtClave.transformationMethod = HideReturnsTransformationMethod.getInstance()
+            imgVerClave.setImageResource(R.drawable.ic_ojo_tachado)
+        } else {
+            txtClave.transformationMethod = PasswordTransformationMethod.getInstance()
+            imgVerClave.setImageResource(R.drawable.ic_ojo)
+        }
+        txtClave.setSelection(txtClave.text.length)
     }
 
     fun abrirRecuperar(v: View) {

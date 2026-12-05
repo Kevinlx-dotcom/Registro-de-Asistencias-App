@@ -27,6 +27,9 @@ class InicioActivity : AppCompatActivity() {
     private lateinit var txtEntradasSalidas: TextView
     private lateinit var txtRetardos: TextView
     private lateinit var txtMenu: TextView
+    private lateinit var txtAvisoFila1: TextView
+    private lateinit var txtAvisoFila2: TextView
+    private lateinit var txtAvisoFila3: TextView
     private var idTrabajador = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,6 +55,9 @@ class InicioActivity : AppCompatActivity() {
         txtEntradasSalidas = findViewById(R.id.txtEntradasSalidas)
         txtRetardos = findViewById(R.id.txtRetardos)
         txtMenu = findViewById(R.id.txtMenu)
+        txtAvisoFila1 = findViewById(R.id.txtAvisoFila1)
+        txtAvisoFila2 = findViewById(R.id.txtAvisoFila2)
+        txtAvisoFila3 = findViewById(R.id.txtAvisoFila3)
 
         //2. id que llega desde el login
         idTrabajador = intent.getIntExtra("ID_TRABAJADOR", 0)
@@ -79,6 +85,7 @@ class InicioActivity : AppCompatActivity() {
         super.onResume()
         presenter.mostrarFechaYMes()
         presenter.cargarInicio(idTrabajador)
+        presenter.cargarAvisos()
     }
 
     private fun abrirContactos(categoria: String) {
@@ -140,6 +147,22 @@ class InicioActivity : AppCompatActivity() {
     fun mostrarSalida(hora: String) {
         txtSalidaHora.text = hora
         txtSalidaEstatus.text = "Registrada"
+    }
+
+    fun mostrarAvisos(textos: List<String>) {
+        val filas = listOf(txtAvisoFila1, txtAvisoFila2, txtAvisoFila3)
+        for (i in filas.indices) {
+            if (i < textos.size) {
+                filas[i].text = textos[i]
+                filas[i].visibility = View.VISIBLE
+            } else {
+                filas[i].visibility = View.GONE
+            }
+        }
+        if (textos.isEmpty()) {
+            txtAvisoFila1.text = "No hay avisos por ahora."
+            txtAvisoFila1.visibility = View.VISIBLE
+        }
     }
 
     fun mostrarError(mensaje: String) {

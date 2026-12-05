@@ -26,6 +26,7 @@ class CitaActivity : AppCompatActivity() {
     private lateinit var txtDoc1: TextView
     private lateinit var txtDoc2: TextView
     private lateinit var txtDoc3: TextView
+    private lateinit var txtDoc4: TextView
     private lateinit var txtFechaCita: TextView
     private lateinit var btnElegirFecha: Button
     private lateinit var btnAgendarCita: Button
@@ -50,6 +51,7 @@ class CitaActivity : AppCompatActivity() {
         txtDoc1 = findViewById(R.id.txtDoc1)
         txtDoc2 = findViewById(R.id.txtDoc2)
         txtDoc3 = findViewById(R.id.txtDoc3)
+        txtDoc4 = findViewById(R.id.txtDoc4)
         txtFechaCita = findViewById(R.id.txtFechaCita)
         btnElegirFecha = findViewById(R.id.btnElegirFecha)
         spinnerHora = findViewById(R.id.spinnerHora)
@@ -102,11 +104,13 @@ class CitaActivity : AppCompatActivity() {
     }
 
     // Llamado por clsCitaPresentador con los documentos requeridos
-    fun mostrarDocumentos(tipo: String, doc1: String, doc2: String, doc3: String) {
+    fun mostrarDocumentos(tipo: String, doc1: String, doc2: String, doc3: String, doc4: String) {
         txtTituloDocumentos.text = "DOCUMENTOS PARA JUSTIFICAR UN ${tipo.uppercase()}"
         txtDoc1.text = doc1
         txtDoc2.text = doc2
         txtDoc3.text = doc3
+        txtDoc4.text = doc4
+        txtDoc4.visibility = if (doc4.isEmpty()) View.GONE else View.VISIBLE
     }
 
     fun citaAgendada(mensaje: String) {

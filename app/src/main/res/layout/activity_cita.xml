@@ -194,6 +194,23 @@
         tools:text="Documento requerido 3\nDescripción del documento" />
 
     <TextView
+        android:id="@+id/txtDoc4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:drawableStart="@drawable/ic_check"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:textColor="#333333"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtDoc3"
+        tools:text="Documento requerido 4\nDescripción del documento" />
+
+    <TextView
         android:id="@+id/txtNotaDocumentos"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -205,6 +222,6 @@
         android:textSize="11sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtDoc3" />
+        app:layout_constraintTop_toBottomOf="@id/txtDoc4" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

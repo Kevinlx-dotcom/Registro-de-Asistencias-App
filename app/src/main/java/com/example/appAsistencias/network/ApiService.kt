@@ -2,6 +2,7 @@ package com.example.appAsistencias.network
 
 import com.example.appAsistencias.Datos.AgendarCitaRequest
 import com.example.appAsistencias.Datos.AgendarCitaResponse
+import com.example.appAsistencias.Datos.AvisosResponse
 import com.example.appAsistencias.Datos.CambiarClaveRequest
 import com.example.appAsistencias.Datos.dataDescuentos
 import com.example.appAsistencias.Datos.dataDocumentosRespuesta
@@ -91,6 +92,10 @@ interface ApiService {
     // contactos
     @GET("obtener_contactos.php")
     suspend fun obtenerContactos(): ContactosResponse
+
+    // avisos
+    @GET("obtener_avisos.php")
+    suspend fun obtenerAvisos(): AvisosResponse
 
     // reportes
     @GET("obtener_reportes.php")

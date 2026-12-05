@@ -1,6 +1,7 @@
 package com.example.appAsistencias.Presentador
 
 import com.example.appAsistencias.Datos.AgendarCitaRequest
+import com.example.appAsistencias.Datos.dataDocumento
 import com.example.appAsistencias.Datos.dataPendiente
 import com.example.appAsistencias.Modelo.clsCitaModelo
 import com.example.appAsistencias.Vista.CitaActivity
@@ -66,10 +67,11 @@ class clsCitaPresentador(private val vista: CitaActivity) {
                 withContext(Dispatchers.Main) {
                     if (respuesta.exito) {
                         val lista = respuesta.documentos
-                        val doc1 = lista.getOrNull(0)?.let { "${it.nombre}\n${it.descripcion ?: ""}" } ?: ""
-                        val doc2 = lista.getOrNull(1)?.let { "${it.nombre}\n${it.descripcion ?: ""}" } ?: ""
-                        val doc3 = lista.getOrNull(2)?.let { "${it.nombre}\n${it.descripcion ?: ""}" } ?: ""
-                        vista.mostrarDocumentos(tipo, doc1, doc2, doc3)
+                        val doc1 = textoDocumento(lista.getOrNull(0))
+                        val doc2 = textoDocumento(lista.getOrNull(1))
+                        val doc3 = textoDocumento(lista.getOrNull(2))
+                        val doc4 = textoDocumento(lista.getOrNull(3))
+                        vista.mostrarDocumentos(tipo, doc1, doc2, doc3, doc4)
                     } else {
                         vista.mostrarError(respuesta.mensaje)
                     }
@@ -81,6 +83,15 @@ class clsCitaPresentador(private val vista: CitaActivity) {
                 }
             }
         }
+    }
+
+    // Nombre (obligatorio u opcional) y descripción del documento
+    private fun textoDocumento(documento: dataDocumento?): String {
+        if (documento == null) {
+            return ""
+        }
+        val tipo = if (documento.obligatorio) "obligatorio" else "opcional"
+        return "${documento.nombre} ($tipo)\n${documento.descripcion ?: ""}"
     }
 
     fun agendarCita(idTrabajador: Int, posicion: Int, fechaCita: String, horaCita: String) {
