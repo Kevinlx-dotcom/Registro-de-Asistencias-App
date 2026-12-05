@@ -31,8 +31,6 @@ class ContactosActivity : AppCompatActivity() {
     private lateinit var lista: LinearLayout
     private lateinit var presentador: clsContactosPresentador
 
-    private val cabeceras = mutableMapOf<String, View>()
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,6 +45,13 @@ class ContactosActivity : AppCompatActivity() {
         // Conectar los elementos del XML
         scroll = findViewById(R.id.scrollContactos)
         lista = findViewById(R.id.listaContactos)
+
+        // El título cambia según la categoría que se abrió desde el inicio
+        findViewById<TextView>(R.id.txtTituloContactos).text = when (categoriaElegida()) {
+            "administracion" -> "Administración"
+            "directivo" -> "Directivos"
+            else -> "Contactos"
+        }
 
         // Botón para regresar
         findViewById<TextView>(R.id.btnRegresarContactos)
@@ -66,44 +71,26 @@ class ContactosActivity : AppCompatActivity() {
         if (isFinishing || isDestroyed) return
 
         lista.removeAllViews()
-        cabeceras.clear()
 
-        grupo(
-            "ADMINISTRACIÓN",
-            "administracion",
-            datos.administracion
-        )
-
-        grupo(
-            "DIRECTIVOS",
-            "directivo",
-            datos.directivos
-        )
-
-        grupo(
-            "CONTACTOS",
-            "contacto",
-            datos.contactos
-        )
-
-        if (
-            datos.administracion.isEmpty() &&
-            datos.directivos.isEmpty() &&
-            datos.contactos.isEmpty()
-        ) {
-            mensaje("No hay contactos disponibles.")
-        }
-
-        val categoria = intent
-            .getStringExtra("CATEGORIA")
-            ?.lowercase()
-            ?: ""
-
-        cabeceras[categoria]?.let { destino ->
-            scroll.post {
-                scroll.smoothScrollTo(0, destino.top)
+        // Solo se muestra la categoría que se abrió desde el inicio
+        when (categoriaElegida()) {
+            "administracion" -> {
+                grupo("ADMINISTRACIÓN", "administracion", datos.administracion)
+                if (datos.administracion.isEmpty()) mensaje("No hay contactos disponibles.")
+            }
+            "directivo" -> {
+                grupo("DIRECTIVOS", "directivo", datos.directivos)
+                if (datos.directivos.isEmpty()) mensaje("No hay contactos disponibles.")
+            }
+            else -> {
+                grupo("CONTACTOS", "contacto", datos.contactos)
+                if (datos.contactos.isEmpty()) mensaje("No hay contactos disponibles.")
             }
         }
+    }
+
+    private fun categoriaElegida(): String {
+        return intent.getStringExtra("CATEGORIA")?.lowercase() ?: "contacto"
     }
 
     fun mostrarError(mensaje: String) {
@@ -128,7 +115,6 @@ class ContactosActivity : AppCompatActivity() {
             setPadding(0, dp(20), 0, dp(14))
         }
 
-        cabeceras[categoria] = tituloGrupo
         lista.addView(tituloGrupo)
 
         contactos.forEach { contacto ->

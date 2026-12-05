@@ -34,6 +34,19 @@ class clsInicioPresentador(private val view: InicioActivity) {
         }
     }
 
+    fun cargarAvisos() {
+        CoroutineScope(Dispatchers.Main).launch {
+            try {
+                val respuesta = withContext(Dispatchers.IO) {
+                    modelo.obtenerAvisos()
+                }
+                view.mostrarAvisos(respuesta.avisos.map { it.titulo + "\n" + it.fecha })
+            } catch (e: Exception) {
+                view.mostrarAvisos(emptyList())
+            }
+        }
+    }
+
     fun cargarInicio(idTrabajador: Int) {
         CoroutineScope(Dispatchers.Main).launch {
             try {
@@ -46,7 +59,11 @@ class clsInicioPresentador(private val view: InicioActivity) {
                 }
                 view.mostrarBienvenida("Bienvenido(a), " + respuesta.usuario.nombrecompleto)
 
-                val cantidad = respuesta.incidenciaspendientes
+                // Mismos pendientes que se ven en Justificar (solo los de los últimos 15 días)
+                val pendientes = withContext(Dispatchers.IO) {
+                    modelo.obtenerPendientes(idTrabajador)
+                }
+                val cantidad = pendientes.total
                 if (cantidad == 0) {
                     view.ocultarAviso()
                 } else if (cantidad == 1) {
