@@ -327,12 +327,14 @@
 
             <TextView
                 android:id="@+id/txtEntradaEstatus"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
                 android:text="Sin registro"
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp"
                 android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/vwDivisor"
                 app:layout_constraintStart_toStartOf="@id/txtEntradaEtiqueta"
                 app:layout_constraintTop_toBottomOf="@id/txtEntradaHora" />
 
@@ -360,12 +362,14 @@
 
             <TextView
                 android:id="@+id/txtSalidaEstatus"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
                 android:text="Sin registro"
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp"
                 android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="@id/vwChecadas"
                 app:layout_constraintStart_toStartOf="@id/txtSalidaEtiqueta"
                 app:layout_constraintTop_toBottomOf="@id/txtSalidaHora" />
 
