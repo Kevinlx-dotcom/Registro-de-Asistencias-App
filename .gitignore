@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Credenciales de Firebase (contiene claves de API)
+app/google-services.json
