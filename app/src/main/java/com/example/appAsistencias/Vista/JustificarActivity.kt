@@ -68,8 +68,12 @@ class JustificarActivity : AppCompatActivity() {
         // 2. Obtener el ID del trabajador enviado al iniciar esta Activity
         idTrabajador = intent.getIntExtra("ID_TRABAJADOR", 0)
 
-        // 3. Inicializar el presentador y cargar las incidencias pendientes
+        // 3. Inicializar el presentador (los pendientes se cargan en onResume)
         presenter = clsJustificarPresentador(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
         presenter.obtenerPendientes(idTrabajador)
     }
 
