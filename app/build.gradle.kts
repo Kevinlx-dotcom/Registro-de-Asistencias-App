@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     kotlin("plugin.serialization") version "2.2.10"
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -60,4 +61,8 @@ dependencies {
 
     // Para la huella digital
     implementation("androidx.biometric:biometric:1.1.0")
+
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+
+    implementation("com.google.firebase:firebase-analytics")
 }

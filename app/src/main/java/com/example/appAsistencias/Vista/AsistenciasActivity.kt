@@ -34,6 +34,14 @@ class AsistenciasActivity : AppCompatActivity() {
             insets
         }
 
+        // Empuja la barra de navegación inferior por encima de la barra de gestos del
+        // sistema, igual que en Inicio y Justificar (ahí no quedaba más abajo).
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, v.paddingTop, systemBars.right, systemBars.bottom)
+            insets
+        }
+
         //1.Enlazar componentes
         txtMes = findViewById(R.id.tvMonthYear)
         txtResumen = findViewById(R.id.tvSummary)
