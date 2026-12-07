@@ -4,7 +4,6 @@ import com.example.appAsistencias.Datos.dataFilaAviso
 import com.example.appAsistencias.Modelo.clsInicioModelo
 import com.example.appAsistencias.Modelo.clsSesionModelo
 import com.example.appAsistencias.Vista.InicioActivity
-import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -92,11 +91,7 @@ class clsInicioPresentador(private val view: InicioActivity) {
                         }
                     }
                 } else {
-                    val esFinDeSemana = LocalDate.now().dayOfWeek == DayOfWeek.SATURDAY ||
-                        LocalDate.now().dayOfWeek == DayOfWeek.SUNDAY
-                    view.mostrarSinChecadaHoy(
-                        if (esFinDeSemana) "Fin de semana" else "Aún no registras tu entrada"
-                    )
+                    view.mostrarSinChecadaHoy("Sin registro")
                 }
             } catch (e: Exception) {
                 view.mostrarError("Error de conexion:${e.localizedMessage ?: "Error desconocido"}")
