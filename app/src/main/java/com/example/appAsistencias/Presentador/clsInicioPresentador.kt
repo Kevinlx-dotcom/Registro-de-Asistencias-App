@@ -1,8 +1,10 @@
 package com.example.appAsistencias.Presentador
 
+import com.example.appAsistencias.Datos.dataFilaAviso
 import com.example.appAsistencias.Modelo.clsInicioModelo
 import com.example.appAsistencias.Modelo.clsSesionModelo
 import com.example.appAsistencias.Vista.InicioActivity
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -14,10 +16,10 @@ import kotlinx.coroutines.withContext
 class clsInicioPresentador(private val view: InicioActivity) {
     private val modelo = clsInicioModelo()
     private val sesion = clsSesionModelo(view)
+    private val espanol = Locale.forLanguageTag("es-MX")
 
     fun mostrarFechaYMes() {
         val hoy = LocalDate.now()
-        val espanol = Locale.forLanguageTag("es-MX")
         val fecha = hoy.format(DateTimeFormatter.ofPattern("d 'de' MMMM 'de' yyyy", espanol))
         val mes = hoy.format(DateTimeFormatter.ofPattern("MMMM yyyy", espanol))
             .replaceFirstChar { it.uppercase() }
@@ -40,7 +42,10 @@ class clsInicioPresentador(private val view: InicioActivity) {
                 val respuesta = withContext(Dispatchers.IO) {
                     modelo.obtenerAvisos()
                 }
-                view.mostrarAvisos(respuesta.avisos.map { it.titulo + "\n" + it.fecha })
+                val filas = respuesta.avisos.map { aviso ->
+                    dataFilaAviso(aviso.titulo, fechaAviso(aviso.fecha))
+                }
+                view.mostrarAvisos(filas)
             } catch (e: Exception) {
                 view.mostrarAvisos(emptyList())
             }
@@ -72,17 +77,36 @@ class clsInicioPresentador(private val view: InicioActivity) {
                     view.mostrarAviso("$cantidad incidencias pendientes\npor justificar")
                 }
 
-                for (checada in respuesta.ultimaschecadas) {
-                    val hora = checada.registro.take(5) + " h"
-                    if (checada.tiporegistro == "entrada") {
-                        view.mostrarEntrada(hora, checada.estatus, checada.estatus == "Puntual")
-                    } else {
-                        view.mostrarSalida(hora)
+                // Si la última checada guardada no es de hoy (fin de semana o aún sin checar),
+                // no se debe mostrar como si fuera la de hoy.
+                val hoy = LocalDate.now().toString()
+                val hayChecadaHoy = respuesta.ultimaschecadas.any { it.fecha == hoy }
+
+                if (hayChecadaHoy) {
+                    for (checada in respuesta.ultimaschecadas) {
+                        val hora = checada.registro.take(5) + " h"
+                        if (checada.tiporegistro == "entrada") {
+                            view.mostrarEntrada(hora, checada.estatus, checada.estatus == "Puntual")
+                        } else {
+                            view.mostrarSalida(hora)
+                        }
                     }
+                } else {
+                    val esFinDeSemana = LocalDate.now().dayOfWeek == DayOfWeek.SATURDAY ||
+                        LocalDate.now().dayOfWeek == DayOfWeek.SUNDAY
+                    view.mostrarSinChecadaHoy(
+                        if (esFinDeSemana) "Fin de semana" else "Aún no registras tu entrada"
+                    )
                 }
             } catch (e: Exception) {
                 view.mostrarError("Error de conexion:${e.localizedMessage ?: "Error desconocido"}")
             }
         }
+    }
+
+    private fun fechaAviso(fecha: String): String {
+        if (fecha.isBlank()) return ""
+        val dia = LocalDate.parse(fecha.take(10))
+        return dia.format(DateTimeFormatter.ofPattern("d 'de' MMMM", espanol))
     }
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "964977384250",
+    "project_id": "registro-asistencia-4b78c",
+    "storage_bucket": "registro-asistencia-4b78c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:964977384250:android:32ee32573f93fc9c9dce03",
+        "android_client_info": {
+          "package_name": "com.example.appAsistencias"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCIsCmCKCVSTDt0Vnthq7h1qVVeXMvNT8I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

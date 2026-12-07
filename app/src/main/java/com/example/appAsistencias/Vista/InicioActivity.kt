@@ -10,6 +10,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.appAsistencias.Datos.dataFilaAviso
 import com.example.appAsistencias.Presentador.clsInicioPresentador
 import com.example.appAsistencias.R
 
@@ -27,9 +30,7 @@ class InicioActivity : AppCompatActivity() {
     private lateinit var txtEntradasSalidas: TextView
     private lateinit var txtRetardos: TextView
     private lateinit var txtMenu: TextView
-    private lateinit var txtAvisoFila1: TextView
-    private lateinit var txtAvisoFila2: TextView
-    private lateinit var txtAvisoFila3: TextView
+    private lateinit var rvAvisos: RecyclerView
     private var idTrabajador = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,9 +56,8 @@ class InicioActivity : AppCompatActivity() {
         txtEntradasSalidas = findViewById(R.id.txtEntradasSalidas)
         txtRetardos = findViewById(R.id.txtRetardos)
         txtMenu = findViewById(R.id.txtMenu)
-        txtAvisoFila1 = findViewById(R.id.txtAvisoFila1)
-        txtAvisoFila2 = findViewById(R.id.txtAvisoFila2)
-        txtAvisoFila3 = findViewById(R.id.txtAvisoFila3)
+        rvAvisos = findViewById(R.id.rvAvisos)
+        rvAvisos.layoutManager = LinearLayoutManager(this)
 
         //2. id que llega desde el login
         idTrabajador = intent.getIntExtra("ID_TRABAJADOR", 0)
@@ -149,19 +149,20 @@ class InicioActivity : AppCompatActivity() {
         txtSalidaEstatus.text = "Registrada"
     }
 
-    fun mostrarAvisos(textos: List<String>) {
-        val filas = listOf(txtAvisoFila1, txtAvisoFila2, txtAvisoFila3)
-        for (i in filas.indices) {
-            if (i < textos.size) {
-                filas[i].text = textos[i]
-                filas[i].visibility = View.VISIBLE
-            } else {
-                filas[i].visibility = View.GONE
-            }
-        }
-        if (textos.isEmpty()) {
-            txtAvisoFila1.text = "No hay avisos por ahora."
-            txtAvisoFila1.visibility = View.VISIBLE
+    // Se usa cuando la última checada guardada no es de hoy (fin de semana o aún sin checar).
+    fun mostrarSinChecadaHoy(mensaje: String) {
+        txtEntradaHora.text = "—"
+        txtEntradaEstatus.text = mensaje
+        txtEntradaEstatus.setTextColor(getColor(R.color.text_secondary))
+        txtSalidaHora.text = "—"
+        txtSalidaEstatus.text = "Sin registro"
+    }
+
+    fun mostrarAvisos(avisos: List<dataFilaAviso>) {
+        if (avisos.isEmpty()) {
+            rvAvisos.adapter = AvisoAdapter(listOf(dataFilaAviso("No hay avisos por ahora.", "")))
+        } else {
+            rvAvisos.adapter = AvisoAdapter(avisos)
         }
     }
 
